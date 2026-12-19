@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 function Title() {
   const [title, setTitle] = useState("");
@@ -7,7 +7,25 @@ function Title() {
   const [date, setDate] = useState("");
   const [expenses, setExpenses] = useState([]);
 
-  function handleAdd() {
+  const API_URL = "http://localhost:3000/api/expenses";
+
+  useEffect(() => {
+    async function getExpenses(){
+      try{
+      const res = await fetch(API_URL);
+      if(!res.ok) throw new Error("Unable to fetch response");
+      const data = await res.json();
+      setExpenses(data);
+      }catch(err){
+        console.error(err);
+      }
+    }
+
+    getExpenses();
+
+  }, [])
+
+   async function handleAdd() {
     if (title.trim() === "" || amount === "" || category === "") {
       alert("Please enter a title, amount and category");
       return;
@@ -21,17 +39,42 @@ function Title() {
       date: date,
     };
 
-    setExpenses([newExpense, ...expenses]);
+    try{
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: {"Content-type": "application/json"},
+        body: JSON.stringify(newExpense)
+      });
+
+      if(!res.ok) throw new Error("Failed to add expenses");
+
+      const savedExpenses = await res.json();
+      setExpenses((prevExpenses) => [savedExpenses, ...prevExpenses]);
 
     setTitle("");
     setAmount("");
     setCategory("");
     setDate("");
+    }catch(err){
+      alert("Could not save backend expenses. Is the backend running?")
+    }
   }
 
-  function removeExpense(id) {
+  async function removeExpense(id) {
+    try{
+      const res = await fetch(`${API_URL}/${id}`, {
+        method: "DELETE"
+      })
+
+      if(!res.ok) throw new Error("Failed to delete expenses");
+
     setExpenses((expenses) => expenses.filter((expense) => expense.id !== id));
+    }catch(err){
+      console.error(err);
+      alert("Unable to delete expenses. Is the backend running?");
+    }
   }
+  
 
   const expenseNum = expenses.length;
   const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
