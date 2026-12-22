@@ -7,7 +7,7 @@ function Title() {
   const [date, setDate] = useState("");
   const [expenses, setExpenses] = useState([]);
 
-const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/expenses`;
+  const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/expenses`;
 
   useEffect(() => {
     async function getExpenses(){
@@ -80,8 +80,8 @@ const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/
   return (
     <div className="bg-zinc-900 text-white min-h-screen py-10 px-4">
       <div className="flex justify-center">
-        <div className="flex flex-col gap-4 w-100">
-          <div className="flex flex-col gap-4 w-full max-w-md">
+        <div className="flex flex-col gap-4 w-full max-w-md">
+          <div className="text-center">
             <h1 className="text-blue-400 text-4xl font-semibold">Expense Tracker</h1>
             <p className="text-zinc-400 mt-1">Keep track of where your money goes</p>
           </div>
