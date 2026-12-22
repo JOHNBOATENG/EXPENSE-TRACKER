@@ -81,7 +81,7 @@ const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/
     <div className="bg-zinc-900 text-white min-h-screen py-10 px-4">
       <div className="flex justify-center">
         <div className="flex flex-col gap-4 w-100">
-          <div className="text-center">
+          <div className="flex flex-col gap-4 w-full max-w-md">
             <h1 className="text-blue-400 text-4xl font-semibold">Expense Tracker</h1>
             <p className="text-zinc-400 mt-1">Keep track of where your money goes</p>
           </div>
