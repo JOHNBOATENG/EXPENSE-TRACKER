@@ -32,7 +32,6 @@ function Title() {
     }
 
     const newExpense = {
-      id: Date.now(),
       title: title.trim(),
       amount: Number(amount),
       category: category,
@@ -68,16 +67,15 @@ function Title() {
 
       if(!res.ok) throw new Error("Failed to delete expenses");
 
-    setExpenses((expenses) => expenses.filter((expense) => expense.id !== id));
+    setExpenses((expenses) => expenses.filter((expense) => expense._id !== id));
     }catch(err){
       console.error(err);
       alert("Unable to delete expenses. Is the backend running?");
     }
   }
   
-
   const expenseNum = expenses.length;
-  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  const total = expenses.reduce((sum, expense) => sum + (Number(expense.amount) || 0), 0);
 
   return (
     <div className="bg-zinc-900 text-white min-h-screen py-10 px-4">
@@ -165,7 +163,7 @@ function Title() {
             <ul className="rounded-lg border divide-y divide-zinc-700">
               {expenses.map((expense) => (
                 <li
-                  key={expense.id}
+                  key={expense._id}
                   className="flex items-center justify-between gap-4 px-4 py-3"
                 >
                   <div className="flex flex-col gap-1 min-w-0">
@@ -179,10 +177,10 @@ function Title() {
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <p className="font-semibold">GH₵ {expense.amount.toFixed(2)}</p>
+                    <p className="font-semibold">GH₵ {Number(expense.amount ?? 0).toFixed(2)}</p>
                     <button
                       className="rounded-lg bg-red-400 px-3 py-1 text-sm text-white hover:bg-red-500 cursor-pointer"
-                      onClick={() => removeExpense(expense.id)}
+                      onClick={() => removeExpense(expense._id)}
                     >
                       Delete
                     </button>
