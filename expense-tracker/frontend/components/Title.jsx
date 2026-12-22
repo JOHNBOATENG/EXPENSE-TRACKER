@@ -7,7 +7,7 @@ function Title() {
   const [date, setDate] = useState("");
   const [expenses, setExpenses] = useState([]);
 
-  const API_URL = "http://localhost:3000/api/expenses";
+const API_URL = `${import.meta.env.VITE_API_URL || "http://localhost:3000"}/api/expenses`;
 
   useEffect(() => {
     async function getExpenses(){
