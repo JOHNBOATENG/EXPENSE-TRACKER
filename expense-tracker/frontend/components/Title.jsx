@@ -109,10 +109,10 @@ function Title() {
             </div>
 
             <div className="flex flex-row gap-2">
-              <div className="flex flex-col gap-1 w-full">
+              <div className="flex flex-col gap-1 w-full min-w-0">
                 <label>Category</label>
                 <select
-                  className="border rounded-md p-1 bg-black"
+                  className="w-full min-w-0 border rounded-md p-1 bg-black"
                   value={category}
                   onChange={(event) => setCategory(event.target.value)}
                 >
@@ -125,12 +125,12 @@ function Title() {
                 </select>
               </div>
 
-              <div className="flex flex-col gap-1 w-full">
+              <div className="flex flex-col gap-1 w-full min-w-0">
                 <label>Amount</label>
                 <input
                   type="number"
                   placeholder="Enter amount..."
-                  className="border rounded-md p-1"
+                  className="w-full min-w-0 border rounded-md p-1"
                   value={amount}
                   onChange={(event) => setAmount(event.target.value)}
                 />
