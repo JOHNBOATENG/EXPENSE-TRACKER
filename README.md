@@ -2,7 +2,7 @@
 
 A full-stack web app for recording and viewing personal expenses. Expenses are saved in an online database, so they are still there after you refresh the page or switch to another device.
 
-**Live app:** [YOUR_FRONTEND_RENDER_LINK](https://expense-tracker-fxwq.onrender.com/)
+**Live app:** [My expense tracker link](https://expense-tracker-fxwq.onrender.com/)
 
 ![Screenshot of the Expense Tracker](./screenshot.png)
 
